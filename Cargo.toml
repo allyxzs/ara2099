@@ -1,0 +1,18 @@
+[package]
+name = "ara2099"
+version = "1.0.0"
+edition = "2021"
+description = "ARA 2099 Central Autonomous Futures Hub - hub catalog, search and entry point for the 99 agents of family 20xx, no external crates"
+license = "MIT"
+
+[lib]
+name = "ara2099"
+path = "src/lib.rs"
+
+[[bin]]
+name = "ara2099"
+path = "src/main.rs"
+
+[profile.release]
+opt-level = 3
+debug = false
