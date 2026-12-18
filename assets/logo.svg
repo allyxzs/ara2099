@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="ARA 2099 logo">
+<rect width="240" height="240" rx="52" fill="#141003"/>
+<circle cx="120" cy="108" r="78" fill="none" stroke="#facc15" stroke-width="6"/>
+<circle cx="198" cy="108" r="11" fill="#facc15" stroke="#141003" stroke-width="3"/>
+<circle cx="188" cy="147" r="11" fill="#facc15" stroke="#141003" stroke-width="3"/>
+<circle cx="159" cy="176" r="11" fill="#facc15" stroke="#141003" stroke-width="3"/>
+<circle cx="120" cy="186" r="11" fill="#facc15" stroke="#141003" stroke-width="3"/>
+<circle cx="81" cy="176" r="11" fill="#facc15" stroke="#141003" stroke-width="3"/>
+<circle cx="52" cy="147" r="11" fill="#facc15" stroke="#141003" stroke-width="3"/>
+<circle cx="42" cy="108" r="11" fill="#facc15" stroke="#141003" stroke-width="3"/>
+<circle cx="52" cy="69" r="11" fill="#facc15" stroke="#141003" stroke-width="3"/>
+<circle cx="81" cy="40" r="11" fill="#facc15" stroke="#141003" stroke-width="3"/>
+<circle cx="120" cy="30" r="11" fill="#facc15" stroke="#141003" stroke-width="3"/>
+<circle cx="159" cy="40" r="11" fill="#facc15" stroke="#141003" stroke-width="3"/>
+<circle cx="188" cy="69" r="11" fill="#facc15" stroke="#141003" stroke-width="3"/>
+<circle cx="120" cy="108" r="34" fill="#141003" stroke="#facc15" stroke-width="4"/>
+<text x="120" y="121" text-anchor="middle" font-family="monospace" font-size="30" font-weight="700" fill="#facc15">99</text>
+<text x="36" y="226" font-family="monospace" font-size="22" font-weight="700" fill="#fefce8">2099</text>
+</svg>
