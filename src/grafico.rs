@@ -1,0 +1,38 @@
+//! Deterministic bar chart SVG: agents per language, counted from the catalog.
+use crate::json::fmt_num;
+use crate::nucleo::CATALOG;
+
+pub fn grafico_svg() -> String {
+    let count = |l: &str| CATALOG.iter().filter(|e| e.3 == l).count() as f64;
+    let series: [(&str, f64); 4] = [
+        ("Go", count("Go")),
+        ("TypeScript", count("TypeScript")),
+        ("Python", count("Python")),
+        ("Rust", count("Rust")),
+    ];
+    let (width, label_w, bar_h, gap, top) = (720, 170, 34, 14, 56);
+    let height = top + series.len() as i32 * (bar_h + gap) + 18;
+    let peak = series.iter().map(|s| s.1).fold(0.0_f64, f64::max);
+    let mut out = String::new();
+    out.push_str(&format!(
+        "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"{}\" height=\"{}\" viewBox=\"0 0 {} {}\">\n",
+        width, height, width, height));
+    out.push_str(&format!("<rect width=\"{}\" height=\"{}\" fill=\"#141003\"/>\n", width, height));
+    out.push_str(
+        "<text x=\"24\" y=\"34\" font-family=\"sans-serif\" font-size=\"20\" font-weight=\"bold\" fill=\"#fefce8\">Agents per language (2000-2098)</text>\n");
+    for (i, (label, value)) in series.iter().enumerate() {
+        let y = top + i as i32 * (bar_h + gap);
+        let bw = (width - label_w - 90) as f64 * value / peak;
+        out.push_str(&format!(
+            "<text x=\"24\" y=\"{}\" font-family=\"sans-serif\" font-size=\"15\" fill=\"#fde68a\">{}</text>\n",
+            y + 22, label));
+        out.push_str(&format!(
+            "<rect x=\"{}\" y=\"{}\" width=\"{:.1}\" height=\"{}\" rx=\"8\" fill=\"#facc15\"/>\n",
+            label_w, y, bw, bar_h));
+        out.push_str(&format!(
+            "<text x=\"{:.1}\" y=\"{}\" font-family=\"sans-serif\" font-size=\"15\" font-weight=\"bold\" fill=\"#fefce8\">{}</text>\n",
+            label_w as f64 + bw + 10.0, y + 22, fmt_num(*value)));
+    }
+    out.push_str("</svg>\n");
+    out
+}
